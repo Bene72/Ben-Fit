@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { id: 'calendar', icon: 'calendar' },
 ]
 
-export default function CoachMobileNav({ activeTab, onSelectTab, onSignOut }) {
+export default function CoachMobileNav({ activeTab, onSelectTab, onSignOut, onCreateClient }) {
   return (
     <div
       style={{
@@ -42,6 +42,32 @@ export default function CoachMobileNav({ activeTab, onSelectTab, onSignOut }) {
           <Icon name={item.icon} size={16} color={activeTab === item.id ? '#16110D' : S.muted} />
         </button>
       ))}
+      {/* 29/11/2026 : « Nouvel élève » n'existait que dans la sidebar desktop. */}
+      {onCreateClient && (
+        <button
+          onClick={onCreateClient}
+          aria-label="Nouvel élève"
+          title="Nouvel élève"
+          style={{
+            padding: '8px 12px',
+            borderRadius: 10,
+            border: '1px solid rgba(255,91,46,0.35)',
+            cursor: 'pointer',
+            background: 'rgba(255,91,46,0.12)',
+            color: S.blue,
+            fontFamily: font,
+            fontSize: 12,
+            fontWeight: 700,
+            flexShrink: 0,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4,
+          }}
+        >
+          <Icon name="plus" size={15} color={S.blue} />
+          Élève
+        </button>
+      )}
       {/* 18/11/2026 : sur mobile la sidebar (et son « Se déconnecter ») est
           masquée — bouton de déconnexion poussé à droite de la barre. */}
       {onSignOut && (
