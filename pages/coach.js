@@ -280,6 +280,7 @@ export default function CoachDashboard() {
               activeTab={activeTab}
               onSelectTab={setActiveTab}
               onSignOut={() => signOutAndRedirect(router)}
+              onCreateClient={() => setShowCreate(true)}
             />
           )}
 
